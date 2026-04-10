@@ -13,7 +13,7 @@ app.use(cors(options))
 
 
 
-app.get("/voice", (req, res) => {
+app.post("/voice", (req, res) => {
 
     try {
         const twiml = new VoiceResponse();
