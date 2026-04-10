@@ -2,6 +2,9 @@ import express from 'express'
 import cors from 'cors'
 import Groq from 'groq-sdk'
 import dotenv from 'dotenv'
+import twilio from "twilio";
+const { VoiceResponse } = twilio.twiml;
+
 dotenv.config()
 const app = express()
 
@@ -9,6 +12,7 @@ const options = {
     origin: ["http://localhost:5173"]
 }
 app.use(express.json())
+app.use(express.urlencoded({ extended: true }));
 app.use(cors(options))
 
 
@@ -25,6 +29,7 @@ app.post("/voice", (req, res) => {
     }
     catch (e) {
         console.log(e.message)
+        res.status(500).send("Error")
     }
 
 })
